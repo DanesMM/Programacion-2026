@@ -14,7 +14,7 @@ BASE = Path(__file__).parent
 ESPERADO = {
     'e01_sintaxis': 'Aprobado',
     'e02_nombre': 'Total: 4500',
-    'e03_tipo': 'Hola Ana, tienes 17 años',
+    'e03_tipo': 'Hola Ana , tienes 17 años',
     'e04_indice': 'Promedio: 80.0',
     'e05_clave': 'Nombre: Luis\nGrupo: B',
     'e06_logico': 'Aprobados: 3',

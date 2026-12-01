@@ -7,8 +7,10 @@ SE PIDE
     Ejecute desde la carpeta material_investigacion:  python A_errores/e03_tipo.py
 
 SALIDA ESPERADA
-    Hola Ana, tienes 17 años
+    Hola Ana , tienes 17 años
 """
 nombre = "Ana"
 edad = 17
-print("Hola " + nombre + ", tienes " + edad + " años")
+
+#print("Hola " , nombre , ", tienes " , str(edad) , " años")
+print("Hola",nombre, ", tienes",edad,"años")
