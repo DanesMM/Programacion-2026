@@ -22,9 +22,18 @@ import pandas as pd
 DATOS = Path(__file__).parent / "nacimientos_defunciones.csv"
 datos = pd.read_csv(DATOS)
 
-nacimientos = datos["Nacimientos"]
+nacimientos = datos["Nacimientos"] #Seire de los nacimientos para el cálculo del promedio y máximo
+#print(type(nacimientos) , nacimientos)
 promedio_nacimientos = nacimientos.mean()
 max_nacimientos = nacimientos.max()
 
 
-print(type(nacimientos) , nacimientos)
+#Obtner tabal con las columnas Año y Nacimientos
+filtro = ["Año" , "Nacimientos"]
+tabla = datos[filtro]
+datos = None  #Limpiar la Tabla de datos
+
+
+print(table.head())
+print(f"Promedio de Nacimientos: {promedio_nacimientos:.2f}")
+print(f"Maximo de Nacimientos: {max_nacimientos}")
