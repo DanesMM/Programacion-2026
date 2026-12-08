@@ -37,7 +37,7 @@ print(top5[["Año", "Saldo"]].head(5))
 anio_menor_saldo = datos.loc[(datos["Nacimientos"] - datos["Defunciones"]).idxmin(), "Año"
 ]
 
-print("Filas con Razon Menor a 2: ")
+print("\nFilas con Razon Menor a 2: ")
 print(pocos)
 
 print("\nTop 5 años con más nacimientos:")
@@ -45,3 +45,5 @@ print(top5)
 
 print("\nAño con menor saldo:")
 print(anio_menor_saldo)
+
+top5= datos.nlargest[5,"Saldo"] #Otra manera de sacar un top
