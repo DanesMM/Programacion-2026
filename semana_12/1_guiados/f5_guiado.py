@@ -56,7 +56,7 @@ datos["Indicador"] = np.select(condiciones, etiquetas, default="Sin Datos")
 print(datos.tail(20))
 
 ordenados = datos.sort_values("Saldo")
-print("\nLos 20 años con menos salfo poblacional: ")
+print("\nLos 20 años con menos saldo poblacional: ")
 print(ordenados[["Año", "Saldo"]].head(10))
 
 ordenados = datos.sort_values("Saldo" , ascending=False)
