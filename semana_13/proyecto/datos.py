@@ -50,14 +50,29 @@ def cargar_datos(ruta):
      except FileNotFoundError:
           print(f"Error: No se encontró el archivo {ruta}")
           return None
-     
+
 def agregar_saldo(datos):
+     """
+     Agrega la columna "Salfo a la tabla de datos.
+     Devuelve una copia de la tabla.
+     """
      nuevo_df = datos.copy()
-     nuevo_df["Saldo"] = nuevo_df["Nacimientos"] - nuevo_df["Defunciones"]
-     pret(nuevo_df)
+     nuevo_df['Saldo'] = nuevo_df['Nacimientos'] - nuevo_df['Defunciones']
+     return nuevo_df
+     
+def preparar_datos():
+     """"
+     Carga los datos desde el archivo CSV y agrega la columna 'Saldo'.
+     Devuelve la tabla resultante o None si no se pudo cargar el archivo.
+     Hecho por: Daniel Martínez Mora, 8 Dic 2026
+     """
+     datos = cargar_datos(RUTA)
+     if datos is None:
+          return None
+     else:
+          return agregar_saldo(datos)
 
 if __name__ == "__main__":
-     print("ARCHIVO A LEER", RUTA)
-     datos = cargar_datos(RUTA)
-     print(datos.info())
+     #print("ARCHIVO A LEER",RUTA)
+     print(preparar_datos().head())
      print(cargar_datos("archivo_inexistente.csv"))

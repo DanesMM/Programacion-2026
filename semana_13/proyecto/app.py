@@ -34,3 +34,77 @@ Compruebe: python verificar.py app
 """
 
 # Escriba TODO su código debajo de esta línea
+import matplotlib.pyplot as plt
+
+from datos import preparar_datos
+
+from analisis import filtrar_periodo, anios_saldo_menor, resumen, anio_mayor, mi_pregunta
+
+from graficos import graficar_tendencia
+
+
+df = preparar_datos()
+if df is None:
+   input("Cerrando el sistema porque no se pudo cargar los datos. Presione Enter para salir...")
+else:
+   print("Bienvenido al sistema de análisis de nacimientos y defunciones.")
+   while True:
+      print("\nMenú:")
+      print("1. Resumen general")
+      print("2. Ver un periodo")
+      print("3. Años con saldo menor que un límite")
+      print("4. Año récord de nacimientos y de defunciones")
+      print("5. Mi pregunta")
+      print("6. Gráfico de tendencia")
+      print("7. Gráfico de un periodo")
+      print("8. Barras del saldo de un periodo")
+      print("0. Salir")
+      
+      opcion = input("Seleccione una opción: ").strip()
+      if opcion == "1":
+         reporte = resumen(df)
+         print("Resumen general:")
+         print(f"Cantidad de registros: {reporte['anios']}")
+         print(f"Total de nacimientos: {reporte['total_nacimientos']}")
+
+      elif opcion == "2":
+         inicio = int(input("Ingrese el año inicial: "))
+         fin = int(input("Ingrese el año final: "))
+         periodo = filtrar_periodo(df, inicio, fin)
+         print(periodo)
+
+      elif opcion == "3":
+         limite = int(input("Ingrese el límite de saldo: "))
+         resultado = anios_saldo_menor(df, limite)
+         print(resultado)
+
+      elif opcion == "4":
+         nacimientos = anio_mayor(df, "Nacimientos")
+         defunciones = anio_mayor(df, "Defunciones")
+         promedio = promedio_nacimientos.mean()
+
+         print("\nAño récord de nacimientos:")
+         print(f"Año: {nacimientos[0]} - Cantidad: {nacimientos[1]}")
+         print("\nAño récord de defunciones:")
+         print(f"Año: {defunciones[0]} - Cantidad: {defunciones[1]}")
+               
+      elif opcion == "5":
+         print("¿En qué año hubo la mayor diferencia entre nacimientos y defunciones?")
+         print("Respuesta:")
+         print(mi_pregunta(df))
+
+      elif opcion == "6":
+         graficar_tendencia(df, "grafico.png")
+         plt.show()
+      
+      elif opcion == "7":
+         pass
+
+      elif opcion == "8":
+         pass
+
+      elif opcion == "0":
+         break
+         input("Saliendo del sistema. Presione Enter para cerrar...")
+      else:
+         print("Opción no válida. Por favor, intente de nuevo.")

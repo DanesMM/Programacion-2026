@@ -41,5 +41,62 @@ Compruebe: python verificar.py analisis
 
 © 2026 Prof. Andrés Mena Abarca · TD10 Programación · Material de uso educativo.
 """
-
+# [] {} ><
 # Escriba TODO su código debajo de esta línea
+def filtrar_periodo(df, inicio, fin):
+     filtro = (df["Año"] >= inicio) & (df["Año"] <= fin)
+     return df[filtro]
+
+def anios_saldo_menor(datos, limite):
+     """
+     Devuelva las filas con Saldo menor que limite, mostrando solo las columnas
+     "Año" y "Saldo".
+     """
+     resultado = datos.loc[
+          datos["Saldo"] < limite, 
+          ["Año" , "Saldo"]
+     ]
+     return resultado
+
+def resumen(df):
+     """
+     Devuelve un resumen estadístico de los datos.
+     Devuelva un diccionario con estas claves exactas.
+     """
+     resultado = {
+          "anios" : len(df),
+          "total_nacimientos" : int(df["Nacimientos"].sum()),
+          "total_defunciones" : int(df["Defunciones"].sum()),
+          "promedio_nacimientos" : int(df["Nacimientos"].mean())
+     }
+     return resultado
+
+def anio_mayor(datos, columna):
+     """
+     Devuelve el año y el valor más alto de una columna.
+     Busque la fila con el valor más alto en esa columna y devuelva una tupla
+     (año, valor). Los dos deben ser números enteros.
+     """
+     fila = datos.loc[datos[columna].idxmax()]
+     anio = int(fila["Año"])
+     valor = int(fila[columna])
+
+     return(anio, valor)
+
+def mi_pregunta(datos):
+     """
+     ¿En qué año hubo la mayor diferencia entre nacimientos y defunciones?
+     """
+     diferencia = datos["Nacimientos"] - datos["Defunciones"]
+     posicion = diferencia.idxmax()
+
+     anio = int(datos.loc[posicion, "Año"])
+     total = int(diferencia.loc[posicion])
+     return(anio, total)
+
+if __name__ == "__main__":
+     from datos import preparar_datos
+
+     tabla = preparar_datos()
+     #print(filtrar_periodo(tabla, 2000, 2010)) #Muestro el resultado de filtar_periodo
+     #print(tabla.tail())
