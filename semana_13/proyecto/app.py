@@ -81,13 +81,12 @@ else:
       elif opcion == "4":
          nacimientos = anio_mayor(df, "Nacimientos")
          defunciones = anio_mayor(df, "Defunciones")
-         promedio = promedio_nacimientos.mean()
-
+         
          print("\nAño récord de nacimientos:")
          print(f"Año: {nacimientos[0]} - Cantidad: {nacimientos[1]}")
          print("\nAño récord de defunciones:")
          print(f"Año: {defunciones[0]} - Cantidad: {defunciones[1]}")
-               
+
       elif opcion == "5":
          print("¿En qué año hubo la mayor diferencia entre nacimientos y defunciones?")
          print("Respuesta:")
