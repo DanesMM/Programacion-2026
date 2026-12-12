@@ -37,6 +37,7 @@ Compruebe: python verificar.py graficos
 
 # Escriba TODO su código debajo de esta línea
 import matplotlib.pyplot as plt
+from analisis import filtrar_periodo
 
 def graficar_tendencia(df, archivo):
     ejes = df.plot(x = "Año", y = ["Nacimientos" , "Defunciones"], 
@@ -45,3 +46,38 @@ def graficar_tendencia(df, archivo):
                   figsize = (10, 6))
     plt.savefig(archivo)
     return ejes
+
+def graficar_periodo (df, inicio, fin):
+  periodo = filtrar_periodo(df, inicio, fin)
+  filtro = ["Nacimientos", "Defunciones"]
+  grafico = periodo.plot( x= "Año" , y = filtro,
+                        title = f"Nacimientos y Defunciones {inicio} - {fin}",
+                        xlabel = "Año" , ylabel = "Personas por Año",
+                        figsize = (12, 7)
+                        )
+  plt.tight_layout()
+  #plt.show() #ELIMINAR y CAMBIAR POR UN RETURN
+  return grafico
+
+
+if __name__ == "__main__":
+  from datos import preparar_datos
+  df = preparar_datos()
+  prueba = graficar_periodo (df, 2010, 2019)
+  #plt.show()
+
+def graficar_saldo (df, inicio, fin):
+  periodo = filtrar_periodo(df, inicio, fin)
+  grafico = periodo.plot ( x= "Año", y= "Saldo",
+                          title = f"Saldo de Nacimientos y Defunciones {inicio} - {fin}",
+                          xlabel = "Año" , ylabel= "Saldo",
+                          figsize = (12, 7) , kind = "bar"
+                          )
+  plt.tight_layout()
+  return grafico
+
+if __name__ == "__main__":
+  from datos import preparar_datos
+  df = preparar_datos()
+  prueba = graficar_saldo (df, 2010, 2019)
+  plt.show()

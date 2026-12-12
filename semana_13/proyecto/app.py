@@ -36,11 +36,13 @@ Compruebe: python verificar.py app
 # Escriba TODO su código debajo de esta línea
 import matplotlib.pyplot as plt
 
+from pathlib import Path
+
 from datos import preparar_datos
 
 from analisis import filtrar_periodo, anios_saldo_menor, resumen, anio_mayor, mi_pregunta
 
-from graficos import graficar_tendencia
+from graficos import graficar_tendencia, graficar_periodo, graficar_saldo
 
 
 df = preparar_datos()
@@ -97,10 +99,16 @@ else:
          plt.show()
       
       elif opcion == "7":
-         pass
+         inicio = int(input("Ingrese el año inicial: "))
+         fin = int(input("Ingrese el año final: "))
+         graficar_periodo(df, inicio, fin)
+         plt.show()
 
       elif opcion == "8":
-         pass
+         inicio = int(input("Ingrese el año inicial: "))
+         fin = int(input("Ingrese el año final: "))
+         graficar_saldo(df, inicio, fin)
+         plt.show()
 
       elif opcion == "0":
          break
