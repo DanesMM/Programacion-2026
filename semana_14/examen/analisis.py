@@ -43,3 +43,42 @@ Revise:    python comprobar.py
 """
 
 # Escriba TODO su código debajo de esta línea
+#Requisito #5
+def filtrar_periodo(datos, inicio, fin):
+     filtro = (datos["Año"] >= inicio) & (datos["Año"] <= fin)
+     nuevo_df = datos[filtro]
+     return nuevo_df
+
+#Requisito #6
+def resumen(datos):
+     registros =len(datos)
+     plantas = datos["Planta"].nunique()
+
+     total_energia = datos["Energia_Total"].sum()
+     total_gwh = round(total_energia / 1000000, 1)
+
+     energia_hidrica = datos.loc[datos["Fuente"] == "Hídrica" , "Energia_Total"].sum()
+     if total_energia == 0:
+          porcentaje_hidrica = 0.0
+     else:
+          porcentaje_hidrica = round((energia_hidrica / total_energia)* 100,1)
+
+     resultado = {
+          "registros": registros,
+          "plantas": plantas,
+          "total_gwh": total_gwh,
+          "porcentaje_hidrica": porcentaje_hidrica
+     }
+     return resultado
+
+#Requisito #7
+def planta_record(datos, anio):
+     periodo = datos[datos["Año"]== anio]
+
+     if len(periodo) == 0:
+          return None
+
+     por_planta = periodo.groupby("Planta")["Energia_Total"].sum()
+     planta = por_planta.idxmax()
+     energia = int(por_planta[planta])
+     return (planta, energia)

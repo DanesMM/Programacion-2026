@@ -41,5 +41,89 @@ Revise:    python comprobar.py
 
 © 2026 Prof. Andrés Mena Abarca · TD10 Programación · Material de uso educativo.
 """
+# [] {} ><
 
 # Escriba TODO su código debajo de esta línea
+from datos import preparar_datos
+from analisis import filtrar_periodo,resumen,planta_record
+from graficos import graficar_por_anio, graficar_por_fuente
+#Requisito #1
+def a_gwh(kwh):
+     gwh = kwh / 1000000
+     return round (gwh,1)
+
+#Requisito #2
+def pedir_anio (minimo, maximo):
+     while True:
+          try:
+               anio = int(input("Ingrese el Año a Analizar: "))
+               if anio >= minimo and anio<= maximo:
+                    return anio
+               else:
+                    print("Error: El Año Está Fuera del Rango Permitido")
+          except ValueError:
+               print("Error: Debe Ingresar un Número Entero")
+
+#Requisito #3
+def periodo_dominante(registros):
+     resultados = {"punta": 0,
+               "valle":0,
+               "noche": 0
+     }
+     for registro in registros:
+          punta = registro["Energía_Punta"]
+          valle = registro["Energía_Valle"]
+          noche = registro["Energía_Noche"]
+
+          if punta >= valle and punta >= noche:
+               resultados["punta"] += 1
+
+          elif valle >= punta and valle >= noche:
+               resultados["valle"] += 1
+
+          else:
+               resultados["noche"] += 1
+     return resultados
+
+if __name__ == "__main__":
+     print("\nRequisito #1: ")
+     print(a_gwh(4562000))
+     print(a_gwh(0))
+     print(a_gwh(30000))
+
+     print("\nRequisito #2: ")
+     anio= pedir_anio(1950, 2024)
+     print("Año Seleccionado: ", anio)
+
+     print("\nPrueba #3: ")
+     registros = [
+          {"Energía_Punta": 100, "Energía_Valle": 200, "Energía_Noche": 150},
+          {"Energía_Punta": 300, "Energía_Valle": 200, "Energía_Noche": 100},
+          {"Energía_Punta": 100, "Energía_Valle": 250, "Energía_Noche": 300},
+          ]
+     print(periodo_dominante(registros))
+
+     print("\nPrueba #4: ")
+     datos = preparar_datos()
+     if datos is not None:
+          print(datos.head())
+
+     print("\nPrueba #5: ")
+     periodo = filtrar_periodo(datos, 2000, 2010)
+     print(periodo)
+     
+     print("\nPrueba #6: ")
+     resultado = resumen(datos)
+     print(resultado)
+
+     print("\nPrueba #7: ")
+     anio = int(datos["Año"].max())
+     resultado = planta_record(datos, anio)
+     print(resultado)
+
+     print("\nPrueba #8:  PRUEBA DE GRÁFICOS")
+     datos = preparar_datos()
+     if datos is not None:
+          graficar_por_anio (datos, "grafico_anio.png")
+          graficar_por_fuente(datos, "grafico_fuentes.png")
+          plt.show()

@@ -36,3 +36,67 @@ Revise:    python comprobar.py
 """
 
 # Escriba TODO su código debajo de esta línea
+from datos import preparar_datos
+from fundamentos import pedir_anio, a_gwh
+from analisis import resumen, planta_record
+from graficos import graficar_por_anio, graficar_por_fuente
+
+def mostrar_menu():
+   print("\n ====MENÚ PRINCIPAL====")
+   print("1. Resumen General")
+   print("2. Planta Récord de un Año")
+   print("3. Gráficos")
+   print("0. Salir")
+
+def main():
+   datos = preparar_datos()
+
+   if datos is None:
+      print("ERROR: No se Pudieron Cargar los Datos.")
+      return
+
+   while True:
+      mostrar_menu()
+      opcion = input("Seleccione una Opción: ").strip()
+
+      if opcion == "1":
+         resultado = resumen(datos)
+
+         print("\nRESUMEN GENERAL: ")
+         print("Registros: ", resultado["registros"])
+         print("Plantas:" , resultado["plantas"])
+         print("Total GWh: ", resultado["total_gwh"])
+         print("Porcentaje Hídrica:" , resultado["porcentaje_hidrica"], "%")
+
+      elif opcion == "2":
+         minimo = int(datos["Año"].min())
+         maximo = int(datos["Año"].max())
+
+         anio = pedir_anio(minimo, maximo)
+         resultado = planta_record(datos, anio)
+
+         if resultado is not None:
+            planta, energia = resultado
+
+            print("\nPLANTA RÉCORD: ")
+            print("Año: ", anio)
+            print("Planta: ", planta)
+            print("Energía GWh: ", a_gwh(energia))
+
+         else:
+            print("No se Encontraron Datos para ese Año.")
+
+      elif opcion == "3":
+         graficar_por_anio(datos, "semana_14/examen/grafico_anios.png")
+         graficar_por_fuente(datos, "semana_14/examen/grafico_fuentes.png")
+         print("Los Gráficos Fueron Guardados Correctamente.")
+      
+      elif opcion == "0":
+         print("Gracias por Utilizar el Programa. \nHasta Luego...")
+         break
+
+      else:
+         print("OPCION NO VÁLIDA, INTENTE DE NUEVO.")
+
+if __name__ == "__main__":
+   main()

@@ -35,3 +35,39 @@ Revise:    python comprobar.py
 """
 
 # Escriba TODO su código debajo de esta línea
+import matplotlib.pyplot as plt
+from datos import preparar_datos
+
+def graficar_por_anio(datos, archivo):
+    plt.figure(figsize=(10,6))
+    total_anio = datos.groupby("Año")["Energia_Total"].sum() / 1000000
+    
+    ejes = total_anio.plot(kind = "line", marker = "o",
+                          title = "Generación Eléctrica por Año", 
+                          xlabel = "Año", ylabel = "Energía (GWh)",)
+    plt.tight_layout()
+    plt.savefig(archivo)
+    print("Archivo Guardado: ", archivo)
+    return ejes
+
+def graficar_por_fuente(datos, archivo):
+    plt.figure(figsize=(10,6))
+    total_fuente = datos.groupby("Fuente")["Energia_Total"].sum() / 1000000
+    total_fuente = total_fuente.sort_values(ascending=False)
+
+    ejes = total_fuente.plot(kind="bar",
+                            title= "Generación Eléctrica por Fuente",
+                            xlabel = "Fuente de Energía",
+                            ylabel = "Energía (GWh)",
+                            legend = False)
+    plt.tight_layout()
+    plt.savefig(archivo)
+    print("Archivo Guardado: ", archivo)
+    return ejes
+
+if __name__ == "__main__":
+    datos = preparar_datos()
+    if datos is not None:
+      graficar_por_anio (datos, "grafico_anios.png")
+      graficar_por_fuente(datos, "grafico_fuentes.png")
+      plt.show()
