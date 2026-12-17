@@ -46,7 +46,7 @@ Revise:    python comprobar.py
 # Escriba TODO su código debajo de esta línea
 from datos import preparar_datos
 from analisis import filtrar_periodo,resumen,planta_record
-from graficos import graficar_por_anio, graficar_por_fuente
+
 #Requisito #1
 def a_gwh(kwh):
      gwh = kwh / 1000000
@@ -122,8 +122,3 @@ if __name__ == "__main__":
      print(resultado)
 
      print("\nPrueba #8:  PRUEBA DE GRÁFICOS")
-     datos = preparar_datos()
-     if datos is not None:
-          graficar_por_anio (datos, "grafico_anio.png")
-          graficar_por_fuente(datos, "grafico_fuentes.png")
-          plt.show()

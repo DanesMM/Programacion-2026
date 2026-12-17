@@ -9,38 +9,88 @@ Uso (con la terminal en material_estudiante):
 © 2026 Prof. Andrés Mena Abarca · TD10 Programación · Material de uso educativo.
 """
 
-from analisis import planta_record
-from datos import preparar_datos
+import ast
+import os
+import re
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
 
-print("=" * 60)
-print("SECCIÓN 3 · Pruebas: planta_record")
-print("=" * 60)
+if hasattr(sys.stdout, "reconfigure"):  # evita errores de codificación en la consola de Windows
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-datos = preparar_datos()
-print("Datos cargados:", len(datos), "filas")
-print()
+BASE = Path(__file__).parent
+CARPETA = BASE / "examen"
 
-print("--- Prueba 1 · Caso normal ---")
-print("Entrada: año 2023")
-r1 = planta_record(datos, 2023)
-print("Esperado: Reventazón")
-print("Obtenido:", r1)
-print("¿Coinciden?:", "Sí" if r1 and r1[0] == "Reventazón" else "No")
-print()
+PEDIDO = {
+    "fundamentos.py": ["a_gwh", "pedir_anio", "periodo_dominante"],
+    "datos.py": ["cargar_datos", "agregar_total", "preparar_datos"],
+    "analisis.py": ["filtrar_periodo", "resumen", "planta_record"],
+    "graficos.py": ["graficar_por_anio", "graficar_por_fuente"],
+    "app.py": ["main"],
+}
 
-print("--- Prueba 2 · Caso límite ---")
-print("Entrada: año 1999")
-r2 = planta_record(datos, 1999)
-print("Esperado: None")
-print("Obtenido:", r2)
-print("¿Coinciden?:", "Sí" if r2 is None else "No")
-print()
 
-print("--- Prueba 3 · Caso que podría fallar ---")
-print("Entrada: año 2024")
-r3 = planta_record(datos, 2024)
-print("Esperado: Reventazón (no Garabito)")
-print("Obtenido:", r3)
-print("¿Coinciden?:", "Sí" if r3 and r3[0] == "Reventazón" else "No")
-print()
-print("Fin de las pruebas")
+def funciones_definidas(arbol):
+    return {n.name for n in arbol.body if isinstance(n, ast.FunctionDef)}
+
+
+def se_puede_importar(modulo):
+    entorno = dict(os.environ, MPLBACKEND="Agg", PYTHONIOENCODING="utf-8")
+    r = subprocess.run([sys.executable, "-c", f"import {modulo}"], cwd=CARPETA,
+                       capture_output=True, text=True, timeout=60, env=entorno,
+                       stdin=subprocess.DEVNULL, encoding="utf-8")
+    if r.returncode == 0:
+        return ""
+    lineas = [l for l in r.stderr.strip().splitlines() if l.strip()]
+    return lineas[-1] if lineas else "error al importar"
+
+
+def revisar(nombre, funciones):
+    ruta = CARPETA / nombre
+    try:
+        arbol = ast.parse(ruta.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return [f"no existe {nombre}"]
+    except SyntaxError as error:
+        return [f"error de sintaxis en la línea {error.lineno}: {error.msg}"]
+    problemas = [f"falta la función {f}" for f in funciones if f not in funciones_definidas(arbol)]
+    if not problemas:
+        error = se_puede_importar(nombre[:-3])
+        if error:
+            problemas.append(f"al importarlo: {error}  (¿tiene código fuera de funciones o del __main__?)")
+    return problemas
+
+
+def revisar_word():
+    ruta = BASE / "Plantilla_Entrega_Prueba_Semana_14.docx"
+    if not ruta.exists():
+        return ["no encuentro Plantilla_Entrega_Prueba_Semana_14.docx en esta carpeta"]
+    try:
+        with zipfile.ZipFile(ruta) as z:
+            xml = z.read("word/document.xml").decode("utf-8", "ignore")
+    except (zipfile.BadZipFile, KeyError):
+        return ["el archivo Word no se puede abrir"]
+    pendientes = re.sub(r"<[^>]+>", "", xml).count("Escriba aquí...")
+    return [f"faltan {pendientes} casilla(s) por completar en el Word"] if pendientes else []
+
+
+def main():
+    listos = 0
+    for nombre, funciones in PEDIDO.items():
+        problemas = revisar(nombre, funciones)
+        listos += not problemas
+        print(f"  {'✔' if not problemas else '✘'}  {nombre}")
+        for problema in problemas:
+            print(f"       → {problema}")
+    problemas = revisar_word()
+    print(f"  {'✔' if not problemas else '✘'}  Plantilla_Entrega_Prueba_Semana_14.docx")
+    for problema in problemas:
+        print(f"       → {problema}")
+    print(f"\n{listos} de 5 archivos de código se pueden abrir y tienen lo pedido.")
+    print("Recuerde: ✔ NO significa que el resultado sea correcto. Pruebe cada función usted.")
+
+
+if __name__ == "__main__":
+    main()
